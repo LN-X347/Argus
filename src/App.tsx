@@ -776,7 +776,7 @@ function App() {
 
   const onMapMouseMove = (e: MapMouseEvent) => {
     const feature = (e as MapMouseEvent & { features?: Array<{ properties?: Record<string, unknown>; geometry?: unknown }> }).features?.[0];
-    const idx = feature && data ? (feature.properties?.i ?? -1) : -1;
+    const idx = typeof feature?.properties?.i === 'number' ? feature.properties.i : -1;
     if (idx !== hoveredIdxRef.current) {
       hoveredIdxRef.current = idx;
       setHovered(idx >= 0 && data ? camAt(data, idx, labels, null) : null);
